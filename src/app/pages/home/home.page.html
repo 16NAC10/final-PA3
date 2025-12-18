@@ -1,0 +1,18 @@
+<ion-list>
+  <ion-item *ngFor="let e of expenses" [routerLink]="['/detail', e.id]">
+    <ion-label>
+      <h2>{{ e.concepto }}</h2>
+      <p>{{ e.fecha }} - ${{ e.monto }}</p>
+    </ion-label>
+
+    <ion-badge [color]="getColor(e.categoria)">
+      {{ e.categoria }}
+    </ion-badge>
+  </ion-item>
+</ion-list>
+
+<ion-fab vertical="bottom" horizontal="end">
+  <ion-fab-button routerLink="/new">
+    <ion-icon name="add"></ion-icon>
+  </ion-fab-button>
+</ion-fab>

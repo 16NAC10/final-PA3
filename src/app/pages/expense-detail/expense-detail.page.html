@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Detalle del Gasto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="expense">
+
+  <form (ngSubmit)="guardar()">
+
+    <ion-item>
+      <ion-label position="floating">Concepto</ion-label>
+      <ion-input
+        [(ngModel)]="expense.concepto"
+        name="concepto"
+        required>
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Categoría</ion-label>
+      <ion-select
+        [(ngModel)]="expense.categoria"
+        name="categoria">
+
+        <ion-select-option value="comida">Comida</ion-select-option>
+        <ion-select-option value="transporte">Transporte</ion-select-option>
+        <ion-select-option value="salud">Salud</ion-select-option>
+        <ion-select-option value="ocio">Ocio</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item lines="none">
+      <ion-badge [color]="getColor(expense.categoria)">
+        {{ expense.categoria }}
+      </ion-badge>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Monto</ion-label>
+      <ion-input
+        type="number"
+        [(ngModel)]="expense.monto"
+        name="monto"
+        required>
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Fecha</ion-label>
+      <ion-datetime
+        presentation="date"
+        [(ngModel)]="expense.fecha"
+        name="fecha">
+      </ion-datetime>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Pagado</ion-label>
+      <ion-toggle
+        [(ngModel)]="expense.pagado"
+        name="pagado">
+      </ion-toggle>
+    </ion-item>
+
+    <ion-button expand="full" type="submit" color="primary">
+      Guardar cambios
+    </ion-button>
+
+    <ion-button
+      expand="full"
+      color="danger"
+      fill="outline"
+      (click)="eliminar()">
+      Eliminar gasto
+    </ion-button>
+
+  </form>
+
+</ion-content>
